@@ -3,20 +3,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d1c">
 <link rel="manifest" href="/manifest.json">
 <title>MICAN GAME STORE</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#080d1c;--panel:#111a30;--blue:#387bff;--purple:#8758ff;--text:#f5f7ff;--muted:#9ba8c3}
+:root{--bg:#080d1c;--panel:#111a30;--blue:#387bff;--text:#f5f7ff;--muted:#9ba8c3}
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding-bottom:85px}
 header{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202a42;background:#0b1224;position:sticky;top:0;z-index:10}
-.logo{font-size:21px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#5590ff}
-nav{display:flex;gap:20px}
-nav a{color:var(--muted);text-decoration:none;font-size:13px}
-nav a:hover{color:white}
+.logo{font-size:21px;font-weight:900;letter-spacing:-1px}.logo span{color:#5590ff}
+nav{display:flex;gap:20px}nav a{color:var(--muted);text-decoration:none;font-size:13px}
 .profile{background:#1c2b4b;padding:10px 15px;border-radius:30px;font-size:13px}
 main{max-width:1250px;margin:auto;padding:25px 5%}
 .hero{min-height:310px;border-radius:25px;padding:45px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(110deg,#142b61,#4931a0 60%,#171b45)}
@@ -25,28 +23,21 @@ main{max-width:1250px;margin:auto;padding:25px 5%}
 .tag{color:#b9d0ff;font-size:12px;font-weight:bold;letter-spacing:2px}
 .hero h1{font-size:42px;margin:15px 0;line-height:1.1}
 .hero p{color:#d4ddf4;line-height:1.6;font-size:14px}
-.primary{display:inline-block;background:white;color:#15244b;padding:13px 22px;border-radius:9px;text-decoration:none;font-weight:bold;margin-top:22px;border:0;cursor:pointer}
-.search-wrap{margin:28px 0;display:flex;gap:10px}
-.search-wrap input{width:100%;padding:16px;background:#111a30;border:1px solid #293653;border-radius:12px;color:white;outline:none}
-.section{margin-top:35px}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.section-head h2{font-size:21px}
-.section-head a{color:#78a5ff;text-decoration:none;font-size:13px}
+.primary{display:inline-block;background:white;color:#15244b;padding:13px 22px;border-radius:9px;text-decoration:none;font-weight:bold;margin-top:22px}
+.search-wrap{margin:28px 0}.search-wrap input{width:100%;padding:16px;background:#111a30;border:1px solid #293653;border-radius:12px;color:white;outline:none}
+.section{margin-top:35px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.section-head h2{font-size:21px}.section-head a{color:#78a5ff;text-decoration:none;font-size:13px}
 .categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
 .category{background:#111a30;border:1px solid #283550;color:#cbd5eb;padding:12px 18px;border-radius:30px;white-space:nowrap;cursor:pointer}
 .category.active,.category:hover{background:#2459c8;color:white;border-color:#3979ff}
 .games{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .game{background:var(--panel);border:1px solid #202d48;border-radius:16px;overflow:hidden;transition:.2s}
 .game:hover{transform:translateY(-5px);border-color:#467cff}
-.cover{height:145px;display:grid;place-items:center;font-size:65px;background:linear-gradient(135deg,#1c3d75,#5533a2)}
-.cover.two{background:linear-gradient(135deg,#144e52,#237d91)}
-.cover.three{background:linear-gradient(135deg,#682d48,#c05b37)}
-.cover.four{background:linear-gradient(135deg,#343c69,#7886bc)}
+.cover{height:145px;display:grid;place-items:center;font-size:65px;background:linear-gradient(135deg,#1c3d75,#5533a2);background-size:cover;background-position:center}
 .cover.psp{background:linear-gradient(135deg,#25204e,#633ca0)}
-.game-info{padding:14px}
-.game-info h3{font-size:15px;margin-bottom:7px}
+.game-info{padding:14px}.game-info h3{font-size:15px;margin-bottom:7px}
 .game-info p{font-size:12px;color:var(--muted)}
-.game-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:15px}
+.game-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:15px;gap:8px}
 .price{font-size:13px;font-weight:bold;color:#79aaff}
 .download{background:#2459c8;color:white;border:0;border-radius:7px;padding:9px 12px;cursor:pointer}
 .empty{color:var(--muted);padding:25px 0;line-height:1.6}
@@ -56,206 +47,165 @@ main{max-width:1250px;margin:auto;padding:25px 5%}
 footer{text-align:center;color:#72809e;padding:35px 15px;border-top:1px solid #202a42;margin-top:45px;font-size:12px}
 .bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#0d1528;border-top:1px solid #283550;display:none;justify-content:space-around;padding:14px 5px;z-index:20}
 .bottom-nav a{color:#aab7d0;text-decoration:none;font-size:12px;text-align:center}
-@media(max-width:850px){
-.games{grid-template-columns:repeat(2,1fr)}
-nav{display:none}
-.bottom-nav{display:flex}
-.hero{padding:30px;min-height:280px}
-.hero h1{font-size:34px}
-.hero:after{font-size:110px;right:2%;top:100px;opacity:.35}
-}
-@media(max-width:420px){
-main{padding:20px 4%}
-.games{gap:11px}
-.cover{height:115px;font-size:52px}
-.game-info{padding:11px}
-.hero h1{font-size:29px}
-}
+@media(max-width:850px){.games{grid-template-columns:repeat(2,1fr)}nav{display:none}.bottom-nav{display:flex}.hero{padding:30px;min-height:280px}.hero h1{font-size:34px}.hero:after{font-size:110px;right:2%;top:100px;opacity:.35}}
+@media(max-width:420px){main{padding:20px 4%}.games{gap:11px}.cover{height:115px;font-size:52px}.game-info{padding:11px}.hero h1{font-size:29px}}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">MICAN <span>GAME STORE</span></div>
-<nav>
-<a href="#">Home</a>
-<a href="#popular">Popular</a>
-<a href="#ppsspp">PPSSPP Games</a>
-<a href="#free">Free Games</a>
-<a href="#paid">Premium</a>
-</nav>
-<div class="profile">👤 My Account</div>
+ <div class="logo">MICAN <span>GAME STORE</span></div>
+ <nav>
+  <a href="#">Home</a><a href="#popular">Popular</a>
+  <a href="#ppsspp">PPSSPP Games</a><a href="#free">Free Games</a>
+  <a href="#paid">Premium</a>
+ </nav>
+ <div class="profile">🎮 Game Store</div>
 </header>
 
 <main>
 <section class="hero">
-<div class="hero-content">
-<div class="tag">WELCOME TO THE NEXT LEVEL</div>
-<h1>Discover Your Next Favourite Game</h1>
-<p>Explore Android games and discover PSP homebrew games for the PPSSPP emulator. Your gaming world starts here.</p>
-<a href="#popular" class="primary">Explore Games →</a>
-</div>
+ <div class="hero-content">
+  <div class="tag">WELCOME TO THE NEXT LEVEL</div>
+  <h1>Discover Your Next Favourite Game</h1>
+  <p>Explore Android games and discover PSP homebrew games for the PPSSPP emulator. Your gaming world starts here.</p>
+  <a href="#popular" class="primary">Explore Games →</a>
+ </div>
 </section>
 
 <div class="search-wrap">
-<input id="search" type="search" placeholder="🔍 Search for games..." oninput="renderGames()">
+ <input id="search" type="search" placeholder="🔍 Search for games...">
 </div>
 
 <section class="section">
-<div class="section-head"><h2>Explore Categories</h2></div>
-<div class="categories">
-<button class="category active" onclick="setCategory('All',this)">All Games</button>
-<button class="category" onclick="setCategory('Action',this)">Action</button>
-<button class="category" onclick="setCategory('Racing',this)">Racing</button>
-<button class="category" onclick="setCategory('Sports',this)">Sports</button>
-<button class="category" onclick="setCategory('Adventure',this)">Adventure</button>
-<button class="category" onclick="setCategory('Strategy',this)">Strategy</button>
-</div>
+ <div class="section-head"><h2>Explore Categories</h2></div>
+ <div class="categories">
+  <button class="category active" data-category="All">All Games</button>
+  <button class="category" data-category="Action">Action</button>
+  <button class="category" data-category="Racing">Racing</button>
+  <button class="category" data-category="Sports">Sports</button>
+  <button class="category" data-category="Adventure">Adventure</button>
+  <button class="category" data-category="Strategy">Strategy</button>
+ </div>
 </section>
 
 <section class="section" id="popular">
-<div class="section-head"><h2>🔥 Popular Android Games</h2><a href="#popular">Explore all</a></div>
-<div class="games" id="popularGames"></div>
+ <div class="section-head"><h2>🔥 Popular Android Games</h2></div>
+ <div class="games" id="popularGames"></div>
 </section>
 
 <section class="section" id="ppsspp">
-<div class="section-head">
-<h2>🎮 PPSSPP Games</h2>
-<a href="#ppsspp">Explore</a>
-</div>
-<p class="section-note">Discover PSP homebrew games and other titles that are authorised for distribution and compatible with the PPSSPP emulator.</p>
-<div class="psp-panel">
-<strong>🎮 PSP Gaming Zone</strong>
-<p class="section-note" style="margin:8px 0 0">PPSSPP game files are different from Android APKs. Compatible titles may use formats such as ISO, CSO or CHD.</p>
-</div>
-<div class="games" id="ppssppGames"></div>
+ <div class="section-head"><h2>🎮 PPSSPP Games</h2></div>
+ <p class="section-note">Discover authorised PSP homebrew games and titles available for distribution. Compatible files may use ISO, CSO or CHD formats.</p>
+ <div class="psp-panel"><strong>🎮 PSP Gaming Zone</strong><p class="section-note" style="margin:8px 0 0">Find compatible PSP titles for use with the PPSSPP emulator.</p></div>
+ <div class="games" id="ppssppGames"></div>
 </section>
 
 <section class="section" id="free">
-<div class="section-head"><h2>🆓 Free Android Games</h2></div>
-<div class="games" id="freeGames"></div>
+ <div class="section-head"><h2>🆓 Free Android Games</h2></div>
+ <div class="games" id="freeGames"></div>
 </section>
 
 <section class="section" id="paid">
-<div class="section-head"><h2>💎 Premium Android Games</h2></div>
-<div class="games" id="paidGames"></div>
+ <div class="section-head"><h2>💎 Premium Android Games</h2></div>
+ <div class="games" id="paidGames"></div>
 </section>
-
 </main>
 
 <footer>
-<strong>MICAN GAME STORE</strong>
-<p style="margin-top:9px">Your world of Android and PSP gaming.</p>
-<p style="margin-top:8px">© 2026 MICAN GAME STORE. All rights reserved.</p>
+ <strong>MICAN GAME STORE</strong>
+ <p style="margin-top:9px">Your world of Android and PSP gaming.</p>
+ <p style="margin-top:8px">© 2026 MICAN GAME STORE. All rights reserved.</p>
 </footer>
 
 <div class="bottom-nav">
-<a href="#">🏠<br>Home</a>
-<a href="#popular">🔥<br>Popular</a>
-<a href="#ppsspp">🎮<br>PPSSPP</a>
-<a href="#free">🆓<br>Free</a>
-<a href="#paid">💎<br>Premium</a>
+ <a href="#">🏠<br>Home</a><a href="#popular">🔥<br>Popular</a>
+ <a href="#ppsspp">🎮<br>PPSSPP</a><a href="#free">🆓<br>Free</a>
+ <a href="#paid">💎<br>Premium</a>
 </div>
 
 <script>
-const games=[
-{id:1,name:"Shadow Strike",category:"Action",emoji:"⚔️",price:"Free",type:"free",platform:"android",color:""},
-{id:2,name:"Turbo Racing",category:"Racing",emoji:"🏎️",price:"Free",type:"free",platform:"android",color:"two"},
-{id:3,name:"Football Legends",category:"Sports",emoji:"⚽",price:"₦2,500",type:"paid",platform:"android",color:"three"},
-{id:4,name:"Galaxy Quest",category:"Adventure",emoji:"🚀",price:"Free",type:"free",platform:"android",color:"four"},
-{id:5,name:"Battle Arena",category:"Action",emoji:"🛡️",price:"₦1,800",type:"paid",platform:"android",color:"three"},
-{id:6,name:"Speed Masters",category:"Racing",emoji:"🏁",price:"Free",type:"free",platform:"android",color:"two"},
-{id:7,name:"Kingdom Builder",category:"Strategy",emoji:"🏰",price:"₦3,000",type:"paid",platform:"android",color:"four"},
-{id:8,name:"Street Basketball",category:"Sports",emoji:"🏀",price:"Free",type:"free",platform:"android",color:""}
-];
+const SUPABASE_URL="https://rvdcgrpxsrvbuqgpcwyh.supabase.co";
+const SUPABASE_KEY="sb_publishable_vlkoyoyio0FWqHLx9aYKow_f9SP0YIo";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-/* Add only PSP homebrew or games authorised for distribution here. */
-const ppssppGames=[];
-
+let games=[];
 let selected="All";
 
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function priceText(g){
+ return g.price_type==="paid"?"₦"+Number(g.price_ngn||0).toLocaleString("en-NG"):"Free";
+}
 function card(g){
-const platformLabel=g.platform==="ppsspp"?"PSP · PPSSPP":"Android";
-const coverClass=g.platform==="ppsspp"?"psp":g.color;
-
-return `<article class="game">
-<div class="cover ${coverClass}">${g.emoji}</div>
-<div class="game-info">
-<h3>${g.name}</h3>
-<p>${g.category} · ${platformLabel}</p>
-<div class="game-bottom">
-<span class="price">${g.price}</span>
-<button class="download" onclick="showGame(${g.id},'${g.platform}')">View Game</button>
-</div>
-</div></article>`;
+ const psp=g.platform==="ppsspp";
+ const emoji=safe(g.icon||"🎮");
+ const image=g.cover_image_url&&g.cover_image_url.startsWith("https://")
+  ?`style="background-image:url('${safe(g.cover_image_url)}');font-size:0"`:"";
+ return `<article class="game">
+  <div class="cover ${psp?"psp":""}" ${image}>${image?"":emoji}</div>
+  <div class="game-info">
+   <h3>${safe(g.name)}</h3>
+   <p>${safe(g.category)} · ${psp?"PSP / PPSSPP":"Android"}</p>
+   <div class="game-bottom">
+    <span class="price">${priceText(g)}</span>
+    <button class="download" onclick="openGame('${g.id}')">View Game</button>
+   </div>
+  </div>
+ </article>`;
 }
-
+function filtered(list){
+ const term=document.getElementById("search").value.trim().toLowerCase();
+ return list.filter(g=>
+  (selected==="All"||g.category===selected)&&
+  (g.name||"").toLowerCase().includes(term)
+ );
+}
 function renderGames(){
-const term=document.getElementById("search").value.toLowerCase();
-
-const filtered=games.filter(g=>
-(selected==="All"||g.category===selected)&&
-g.name.toLowerCase().includes(term)
-);
-
-const pspFiltered=ppssppGames.filter(g=>
-g.name.toLowerCase().includes(term)&&
-(selected==="All"||g.category===selected)
-);
-
-document.getElementById("popularGames").innerHTML=
-filtered.slice(0,4).map(card).join("")||
-'<p class="empty">No games found.</p>';
-
-document.getElementById("ppssppGames").innerHTML=
-pspFiltered.length?
-pspFiltered.map(card).join("") :
-'<p class="empty">No PPSSPP games have been published yet. Check back soon for authorised PSP homebrew titles.</p>';
-
-document.getElementById("freeGames").innerHTML=
-filtered.filter(g=>g.type==="free").map(card).join("")||
-'<p class="empty">No free games found.</p>';
-
-document.getElementById("paidGames").innerHTML=
-filtered.filter(g=>g.type==="paid").map(card).join("")||
-'<p class="empty">No premium games found.</p>';
+ const android=filtered(games.filter(g=>g.platform==="android"));
+ const psp=filtered(games.filter(g=>g.platform==="ppsspp"));
+ const popular=android.slice(0,4);
+ document.getElementById("popularGames").innerHTML=
+  popular.map(card).join("")||'<p class="empty">No Android games have been published yet.</p>';
+ document.getElementById("ppssppGames").innerHTML=
+  psp.map(card).join("")||'<p class="empty">No PPSSPP games have been published yet. Check back soon.</p>';
+ document.getElementById("freeGames").innerHTML=
+  android.filter(g=>g.price_type==="free").map(card).join("")||'<p class="empty">No free Android games are available.</p>';
+ document.getElementById("paidGames").innerHTML=
+  android.filter(g=>g.price_type==="paid").map(card).join("")||'<p class="empty">No premium Android games are available.</p>';
 }
-
-function setCategory(category,button){
-selected=category;
-document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-renderGames();
+function openGame(id){
+ location.href="game.html?id="+encodeURIComponent(id);
 }
-
-function showGame(id,platform){
-const collection=platform==="ppsspp"?ppssppGames:games;
-const g=collection.find(x=>x.id===id);
-if(!g)return;
-
-const params=new URLSearchParams({
-name:g.name,
-category:g.category,
-emoji:g.emoji,
-price:g.price,
-type:g.type,
-platform:g.platform
+async function loadGames(){
+ document.getElementById("popularGames").innerHTML='<p class="empty">Loading games...</p>';
+ const {data,error}=await db.from("game_store_games")
+  .select("id,name,category,platform,price_type,price_ngn,developer,icon,file_format,file_size,cover_image_url,description,status")
+  .eq("status","published").order("created_at",{ascending:false});
+ if(error){
+  document.getElementById("popularGames").innerHTML='<p class="empty">Unable to load games right now. Please refresh the page.</p>';
+  console.error(error);
+  return;
+ }
+ games=data||[];
+ renderGames();
+}
+document.getElementById("search").addEventListener("input",renderGames);
+document.querySelectorAll(".category").forEach(button=>{
+ button.addEventListener("click",()=>{
+  selected=button.dataset.category;
+  document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderGames();
+ });
 });
+loadGames();
 
-location.href="game.html?"+params.toString();
-}
-
-renderGames();
-</script>
-
-<script>
 if("serviceWorker" in navigator){
-window.addEventListener("load",()=>{
-navigator.serviceWorker.register("/sw.js")
-.catch(error=>console.error("App setup failed:",error));
-});
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("/sw.js").catch(console.error);
+ });
 }
 </script>
-
 </body>
 </html>
