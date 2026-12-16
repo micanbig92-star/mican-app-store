@@ -9,77 +9,37 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#100b24;
- color:#fff;
- font-family:Arial,sans-serif;
- padding-bottom:40px;
-}
-header{
- padding:18px 5%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- background:#17102f;
- border-bottom:1px solid #30234e;
-}
+body{background:#100b24;color:#fff;font-family:Arial,sans-serif;padding-bottom:40px}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;background:#17102f;border-bottom:1px solid #30234e}
 .logo{font-size:21px;font-weight:900;color:#b99aff}
 .logo span{color:#fff}
-.back{
- color:#fff;text-decoration:none;
- background:#30234e;padding:10px 15px;
- border-radius:10px;font-size:13px
-}
+.back{color:#fff;text-decoration:none;background:#30234e;padding:10px 15px;border-radius:10px;font-size:13px}
 .container{max-width:1050px;margin:auto;padding:25px 5%}
-.hero{
- display:grid;grid-template-columns:260px 1fr;
- gap:28px;align-items:center;
-}
-.cover{
- width:100%;aspect-ratio:1;
- border-radius:25px;
- background:linear-gradient(135deg,#7139d9,#17102f);
- display:flex;align-items:center;
- justify-content:center;font-size:100px;
- box-shadow:0 15px 40px #0006;
-}
+.hero{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
+.cover{width:100%;aspect-ratio:1;border-radius:25px;background:linear-gradient(135deg,#7139d9,#17102f);display:flex;align-items:center;justify-content:center;font-size:100px;box-shadow:0 15px 40px #0006}
 h1{font-size:32px;margin-bottom:10px}
 .muted{color:#aaa}
 .meta{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0;color:#c9b6ff;font-size:14px}
+.platform-tag{display:inline-block;background:#30234e;color:#d9c5ff;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:12px}
 .price{font-size:22px;font-weight:bold;margin:15px 0}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn{
- border:0;border-radius:12px;padding:14px 22px;
- font-weight:bold;cursor:pointer;font-size:15px;
-}
+.btn{border:0;border-radius:12px;padding:14px 22px;font-weight:bold;cursor:pointer;font-size:15px}
 .primary{background:#9b65ff;color:white}
 .secondary{background:#30234e;color:white}
 section{margin-top:35px}
 h2{font-size:21px;margin-bottom:15px}
 .description{color:#c8c1d8;line-height:1.8}
-.screenshots{
- display:grid;grid-template-columns:repeat(3,1fr);gap:12px
-}
-.shot{
- min-height:150px;border-radius:15px;
- background:linear-gradient(145deg,#38205f,#17102f);
- display:flex;align-items:center;justify-content:center;
- font-size:35px;color:#c9b6ff;
-}
-.info{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:12px
-}
-.info div{
- background:#1c1533;padding:16px;border-radius:12px;
- color:#c9b6ff
-}
+.screenshots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.shot{min-height:150px;border-radius:15px;background:linear-gradient(145deg,#38205f,#17102f);display:flex;align-items:center;justify-content:center;font-size:35px;color:#c9b6ff}
+.info{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.info div{background:#1c1533;padding:16px;border-radius:12px;color:#c9b6ff;line-height:1.7}
+.notice{background:#211b3b;border:1px solid #514078;border-radius:12px;padding:15px;color:#d8cafa;font-size:13px;line-height:1.7;margin-top:20px}
 footer{text-align:center;color:#777;margin-top:45px;font-size:12px}
 @media(max-width:650px){
- .hero{grid-template-columns:1fr}
- .cover{max-width:230px;margin:auto}
- h1{font-size:26px}
- .screenshots{grid-template-columns:1fr 1fr}
+.hero{grid-template-columns:1fr}
+.cover{max-width:230px;margin:auto}
+h1{font-size:26px}
+.screenshots{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -95,12 +55,13 @@ footer{text-align:center;color:#777;margin-top:45px;font-size:12px}
   <div class="cover" id="cover">🎮</div>
   <div>
    <p class="muted">GAME DETAILS</p>
-   <h1 id="gameName">Dream Football League</h1>
-   <p class="muted" id="developer">MICAN Game Store Demo</p>
+   <h1 id="gameName">Game Name</h1>
+   <p class="muted" id="developer">MICAN GAME STORE</p>
+   <div class="platform-tag" id="platformTag">ANDROID GAME</div>
    <div class="meta">
-    <span id="rating">⭐ 4.8</span>
-    <span id="category">Sports</span>
-    <span id="size">450 MB</span>
+    <span id="rating">⭐ New</span>
+    <span id="category">Category</span>
+    <span id="size">Size not specified</span>
    </div>
    <div class="price" id="price">FREE</div>
    <div class="actions">
@@ -112,38 +73,95 @@ footer{text-align:center;color:#777;margin-top:45px;font-size:12px}
 
  <section>
   <h2>About this game</h2>
-  <p class="description" id="description">
-   Discover exciting football action in this demonstration game listing.
-   This page will display the real description when connected to the game database.
-  </p>
+  <p class="description" id="description"></p>
  </section>
 
  <section>
   <h2>Game screenshots</h2>
-  <div class="screenshots" id="screenshots">
+  <div class="screenshots">
    <div class="shot">🎮</div>
    <div class="shot">🏆</div>
-   <div class="shot">⚽</div>
+   <div class="shot">⭐</div>
   </div>
  </section>
 
  <section>
   <h2>Game information</h2>
   <div class="info">
-   <div>Category<br><strong id="infoCategory">Sports</strong></div>
-   <div>File size<br><strong id="infoSize">450 MB</strong></div>
+   <div>Category<br><strong id="infoCategory">-</strong></div>
+   <div>File size<br><strong id="infoSize">Not specified</strong></div>
    <div>Price<br><strong id="infoPrice">Free</strong></div>
-   <div>Platform<br><strong>Android</strong></div>
+   <div>Platform<br><strong id="infoPlatform">Android</strong></div>
+   <div>File format<br><strong id="infoFormat">APK</strong></div>
+   <div>Compatibility<br><strong id="infoCompatibility">Android devices</strong></div>
   </div>
  </section>
+
+ <div class="notice" id="downloadNotice">
+  Download files will become available after the store administrator uploads and verifies them.
+ </div>
 
  <section>
   <h2>Similar games</h2>
   <p class="muted">More games will appear here when the store database is connected.</p>
  </section>
 </main>
-<footer>© 2027 MICAN GAME STORE. All rights reserved.</footer>
+
+<footer>© 2026 MICAN GAME STORE. All rights reserved.</footer>
+
 <script>
+const params=new URLSearchParams(location.search);
+
+const game={
+ name:params.get("name")||"Game Details",
+ category:params.get("category")||"Games",
+ emoji:params.get("emoji")||"🎮",
+ price:params.get("price")||"Free",
+ type:params.get("type")||"free",
+ platform:params.get("platform")==="ppsspp"?"ppsspp":"android"
+};
+
+const isPSP=game.platform==="ppsspp";
+
+document.title=game.name+" | MICAN GAME STORE";
+
+document.getElementById("gameName").textContent=game.name;
+document.getElementById("cover").textContent=game.emoji;
+document.getElementById("category").textContent=game.category;
+document.getElementById("price").textContent=game.price;
+document.getElementById("infoCategory").textContent=game.category;
+document.getElementById("infoPrice").textContent=game.price;
+document.getElementById("platformTag").textContent=isPSP?"PSP / PPSSPP GAME":"ANDROID GAME";
+document.getElementById("infoPlatform").textContent=isPSP?"PSP via PPSSPP emulator":"Android";
+document.getElementById("infoFormat").textContent=isPSP?"ISO / CSO / CHD":"APK";
+document.getElementById("infoCompatibility").textContent=isPSP?"PPSSPP-compatible devices":"Compatible Android devices";
+
+document.getElementById("description").textContent=isPSP
+ ? "Discover "+game.name+", a PSP game listing on MICAN GAME STORE. This title is intended for use with the PPSSPP emulator. Download availability depends on an authorised game file being published."
+ : "Discover "+game.name+" on MICAN GAME STORE. Explore its features and download availability. Verified Android game files will be provided by the store administrator.";
+
+document.getElementById("size").textContent="Size not specified";
+document.getElementById("infoSize").textContent="Not specified";
+
+document.getElementById("downloadBtn").addEventListener("click",()=>{
+ alert("This game does not have a verified download file yet. Please check back later.");
+});
+
+function shareGame(){
+ if(navigator.share){
+  navigator.share({
+   title:game.name+" | MICAN GAME STORE",
+   url:location.href
+  }).catch(()=>{});
+ }else if(navigator.clipboard){
+  navigator.clipboard.writeText(location.href)
+   .then(()=>alert("Game link copied!"))
+   .catch(()=>alert("Copy this page link from your browser."));
+ }else{
+  alert("Copy this page link from your browser.");
+ }
+}
 </script>
+
 </body>
 </html>
