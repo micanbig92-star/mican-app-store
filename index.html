@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1c">
+<link rel="manifest" href="/manifest.json">
 <title>MICAN GAME STORE</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -171,6 +172,14 @@ const g=games.find(x=>x.id===id);
 alert(g.name+"\nCategory: "+g.category+"\nPrice: "+g.price+"\n\nGame details and secure downloads will be connected in the next development stage.");
 }
 renderGames();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js")
+      .catch(error => console.error("App setup failed:", error));
+  });
+}
 </script>
 </body>
 </html>
