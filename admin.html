@@ -3,107 +3,103 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d1c">
 <title>MICAN GAME STORE | Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#080d1c;color:#f5f7ff}
 .layout{display:flex;min-height:100vh}
 .sidebar{width:245px;background:#0d1528;border-right:1px solid #25314b;padding:25px 17px;flex-shrink:0}
-.logo{font-size:19px;font-weight:900;margin-bottom:38px}
-.logo span{color:#5590ff}
+.logo{font-size:19px;font-weight:900;margin-bottom:30px}.logo span{color:#5590ff}
 .menu a{display:block;text-decoration:none;color:#aab7d0;padding:14px;border-radius:9px;margin-bottom:7px;font-size:14px}
-.menu a.active,.menu a:hover{background:#1b315a;color:white}
-.owner{border-top:1px solid #283550;margin-top:35px;padding-top:20px;color:#9ba8c3;font-size:12px;line-height:2}
+.menu a:hover{background:#1b315a;color:white}
+.owner{border-top:1px solid #283550;margin-top:30px;padding-top:20px;color:#9ba8c3;font-size:12px;line-height:2}
 main{flex:1;padding:30px;min-width:0}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}
-.top h1{font-size:25px}
-.top p{font-size:13px;color:#9ba8c3;margin-top:7px}
+.top h1{font-size:25px}.top p{font-size:13px;color:#9ba8c3;margin-top:7px}
 .preview{background:#1b315a;color:#cfe0ff;padding:11px 15px;border-radius:9px;text-decoration:none;font-size:13px}
 .notice{color:#f4ca83;background:#382e1a;border:1px solid #62502a;padding:13px;border-radius:9px;font-size:12px;line-height:1.7;margin-bottom:20px}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:25px}
 .stat,.panel{background:#111a30;border:1px solid #25314b;border-radius:13px}
-.stat{padding:17px}
-.stat p{font-size:12px;color:#9ba8c3}
-.stat h2{font-size:25px;margin-top:12px}
-.panel{padding:22px;margin-bottom:25px}
-.panel h2{font-size:18px;margin-bottom:20px}
+.stat{padding:17px}.stat p{font-size:12px;color:#9ba8c3}.stat h2{font-size:25px;margin-top:12px}
+.panel{padding:22px;margin-bottom:25px}.panel h2{font-size:18px;margin-bottom:20px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field label{display:block;color:#aebbd3;font-size:12px;margin-bottom:8px}
 .field input,.field select,.field textarea{width:100%;background:#0a1224;border:1px solid #30405e;color:white;padding:13px;border-radius:8px;outline:none}
 .field textarea{resize:vertical;min-height:90px}
 .full{grid-column:1/-1}
 .btn{border:0;border-radius:8px;padding:12px 17px;background:#3478f6;color:white;font-weight:bold;cursor:pointer}
-.btn:hover{background:#5590ff}
-.btn.secondary{background:#273754}
-.btn.delete{background:#783044;padding:8px 11px}
-.btn.edit{background:#2459a8;padding:8px 11px}
-.form-actions,.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.actions{margin:0}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:760px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.secondary{background:#273754}.btn.delete{background:#783044;padding:8px 11px}.btn.edit{background:#2459a8;padding:8px 11px}
+.form-actions,.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.actions{margin:0}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:800px}
 th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #25314b;font-size:13px}
-th{color:#93a4c3;font-weight:normal}
-td{color:#e1e8f6}
+th{color:#93a4c3;font-weight:normal}td{color:#e1e8f6}
 .pill{padding:5px 9px;border-radius:20px;font-size:11px;background:#193e36;color:#7ce0b3}
-.pill.paid{background:#3d2d60;color:#c7a9ff}
-.pill.psp{background:#283b69;color:#a9c8ff}
+.pill.paid{background:#3d2d60;color:#c7a9ff}.pill.psp{background:#283b69;color:#a9c8ff}
+.pill.draft{background:#49351e;color:#ffd18a}
 .empty{text-align:center;color:#8796b1;padding:25px}
 .checkline{display:flex;gap:10px;align-items:flex-start;color:#c6d2e8;font-size:13px;line-height:1.6}
-.checkline input{margin-top:3px}
+.checkline input{margin-top:3px;width:auto}
 .hidden{display:none!important}
+#loginScreen{max-width:420px;margin:70px auto;padding:28px;background:#111a30;border:1px solid #25314b;border-radius:16px}
+#loginScreen h1{margin-bottom:10px}#loginScreen p{color:#9ba8c3;font-size:13px;line-height:1.6;margin-bottom:20px}
+#loginScreen .field{margin-bottom:15px}
+#status{font-size:13px;color:#a9c8ff;margin-top:15px;line-height:1.5}
 @media(max-width:1000px){.stats{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:650px){
-.layout{display:block}
-.sidebar{width:100%;padding:15px}
-.logo{margin-bottom:13px}
-.menu{display:flex;overflow-x:auto;gap:5px}
-.menu a{white-space:nowrap;margin:0;padding:10px}
-.owner{display:none}
-main{padding:20px 14px}
-.top h1{font-size:21px}
-.form-grid{grid-template-columns:1fr}
-.full{grid-column:auto}
-.stats{grid-template-columns:repeat(2,1fr);gap:9px}
-.stat{padding:14px}
-.stat h2{font-size:22px}
-.panel{padding:16px}
+.layout{display:block}.sidebar{width:100%;padding:15px}.logo{margin-bottom:13px}
+.menu{display:flex;overflow-x:auto;gap:5px}.menu a{white-space:nowrap;margin:0;padding:10px}
+.owner{display:none}main{padding:20px 14px}.top h1{font-size:21px}
+.form-grid{grid-template-columns:1fr}.full{grid-column:auto}
+.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:14px}
+.stat h2{font-size:22px}.panel{padding:16px}
 }
 </style>
 </head>
 <body>
-<div class="layout">
 
+<section id="loginScreen">
+ <div class="logo">MICAN <span>GAME STORE</span></div>
+ <h1>Owner Login</h1>
+ <p>Sign in with your existing MICAN account. Only the authorised store owner can access this dashboard.</p>
+ <form id="loginForm">
+  <div class="field">
+   <label>Username or email</label>
+   <input id="loginName" autocomplete="username" required placeholder="Micanbig">
+  </div>
+  <div class="field">
+   <label>Password</label>
+   <input id="loginPassword" type="password" autocomplete="current-password" required>
+  </div>
+  <button class="btn" id="loginButton" type="submit">Sign In</button>
+ </form>
+ <div id="status" role="status"></div>
+</section>
+
+<div class="layout hidden" id="adminApp">
 <aside class="sidebar">
  <div class="logo">MICAN <span>ADMIN</span></div>
  <nav class="menu">
-  <a href="#dashboard" class="active">▦ Dashboard</a>
+  <a href="#dashboard">▦ Dashboard</a>
   <a href="#add-game">＋ Add Game</a>
   <a href="#games-list">🎮 Manage Games</a>
   <a href="index.html">↗ Visit Store</a>
  </nav>
- <div class="owner">
-  MICAN GAME STORE<br>
-  Store Management Panel<br>
-  Demo dashboard
- </div>
+ <div class="owner">MICAN GAME STORE<br>Connected owner dashboard<br><span id="ownerName">Owner</span><br><button class="btn secondary" id="logoutButton" type="button">Sign Out</button></div>
 </aside>
 
 <main>
 <section id="dashboard">
  <div class="top">
-  <div>
-   <h1>Store Dashboard</h1>
-   <p>Manage Android and PPSSPP game listings.</p>
-  </div>
+  <div><h1>Store Dashboard</h1><p>Manage Android and PPSSPP game listings.</p></div>
   <a href="index.html" class="preview">View Store ↗</a>
  </div>
-
  <div class="notice">
-  DEMO MODE: Game information is saved in this browser only. This dashboard is not protected by owner authentication and is not connected to the public store. Download URLs are references to authorised files hosted elsewhere; this form does not upload game files.
+  Connected to the MICAN GAME STORE database. New listings are saved online. Publish only files you are authorised to distribute. Paid-game payment processing is not yet enabled.
  </div>
-
  <div class="stats">
   <div class="stat"><p>Total Games</p><h2 id="totalGames">0</h2></div>
   <div class="stat"><p>Android Games</p><h2 id="androidGames">0</h2></div>
@@ -115,127 +111,61 @@ main{padding:20px 14px}
 
 <section class="panel" id="add-game">
  <h2 id="formTitle">＋ Add a New Game</h2>
-
  <form id="gameForm">
   <div class="form-grid">
-
-   <div class="field">
-    <label>Game Platform</label>
+   <div class="field"><label>Game Platform</label>
     <select id="gamePlatform" required>
      <option value="android">Android Game (APK)</option>
      <option value="ppsspp">PPSSPP / PSP Game</option>
     </select>
    </div>
-
-   <div class="field">
-    <label>Game Name</label>
-    <input id="gameName" type="text" placeholder="Enter game name" required>
-   </div>
-
-   <div class="field">
-    <label>Game Category</label>
+   <div class="field"><label>Game Name</label><input id="gameName" required></div>
+   <div class="field"><label>Game Category</label>
     <select id="gameCategory" required>
      <option value="">Select category</option>
-     <option>Action</option>
-     <option>Racing</option>
-     <option>Sports</option>
-     <option>Adventure</option>
-     <option>Strategy</option>
-     <option>Puzzle</option>
-     <option>Simulation</option>
-     <option>Educational</option>
-     <option>Other</option>
+     <option>Action</option><option>Racing</option><option>Sports</option>
+     <option>Adventure</option><option>Strategy</option><option>Puzzle</option>
+     <option>Simulation</option><option>Educational</option><option>Other</option>
     </select>
    </div>
-
-   <div class="field">
-    <label>Developer / Publisher</label>
-    <input id="gameDeveloper" type="text" placeholder="Game developer">
+   <div class="field"><label>Developer / Publisher</label><input id="gameDeveloper"></div>
+   <div class="field"><label>Price Type</label>
+    <select id="gameType"><option value="free">Free</option><option value="paid">Paid</option></select>
    </div>
-
-   <div class="field">
-    <label>Price Type</label>
-    <select id="gameType" required>
-     <option value="free">Free</option>
-     <option value="paid">Paid</option>
-    </select>
-   </div>
-
-   <div class="field">
-    <label>Price (₦)</label>
-    <input id="gamePrice" type="number" min="1" placeholder="e.g. 2500" disabled>
-   </div>
-
-   <div class="field">
-    <label>Game Icon (Emoji)</label>
-    <input id="gameIcon" type="text" maxlength="8" placeholder="🎮">
-   </div>
-
-   <div class="field">
-    <label>File Format</label>
+   <div class="field"><label>Price (₦)</label><input id="gamePrice" type="number" min="1" disabled></div>
+   <div class="field"><label>Game Icon (Emoji)</label><input id="gameIcon" maxlength="8" placeholder="🎮"></div>
+   <div class="field"><label>File Format</label>
     <select id="gameFormat">
-     <option value="APK">APK - Android</option>
-     <option value="ISO">ISO - PSP</option>
-     <option value="CSO">CSO - PSP</option>
-     <option value="CHD">CHD - PSP</option>
+     <option value="APK">APK - Android</option><option value="ISO">ISO - PSP</option>
+     <option value="CSO">CSO - PSP</option><option value="CHD">CHD - PSP</option>
      <option value="Other">Other</option>
     </select>
    </div>
-
-   <div class="field">
-    <label>Game File Size</label>
-    <input id="gameSize" type="text" placeholder="e.g. 850 MB">
+   <div class="field"><label>Game File Size</label><input id="gameSize" placeholder="e.g. 850 MB"></div>
+   <div class="field"><label>Cover Image URL</label><input id="gameImage" type="url" placeholder="https://..."></div>
+   <div class="field full"><label>Authorised Game Download URL</label><input id="gameDownload" type="url" placeholder="https://..."></div>
+   <div class="field full"><label>Game Description</label><textarea id="gameDescription"></textarea></div>
+   <div class="field"><label>Listing Status</label>
+    <select id="gameStatus"><option value="published">Publish to Store</option><option value="draft">Save as Draft</option></select>
    </div>
-
-   <div class="field">
-    <label>Cover Image URL</label>
-    <input id="gameImage" type="url" placeholder="https://example.com/cover.jpg">
-   </div>
-
-   <div class="field full">
-    <label>Authorised Game Download URL</label>
-    <input id="gameDownload" type="url" placeholder="https://example.com/authorised-game-file">
-   </div>
-
-   <div class="field full">
-    <label>Game Description</label>
-    <textarea id="gameDescription" placeholder="Describe the game..."></textarea>
-   </div>
-
-   <div class="field full">
-    <label class="checkline">
-     <input id="distributionPermission" type="checkbox" required>
-     <span>I confirm that I own this game or have permission to distribute its downloadable file.</span>
-    </label>
-   </div>
-
+   <div class="field full"><label class="checkline">
+    <input id="distributionPermission" type="checkbox" required>
+    <span>I own this game or have permission to distribute this downloadable file.</span>
+   </label></div>
   </div>
-
   <div class="form-actions">
-   <button class="btn" type="submit" id="saveButton">Add Game</button>
-   <button class="btn secondary" type="button" id="cancelEdit" hidden onclick="resetForm()">Cancel</button>
+   <button class="btn" type="submit" id="saveButton">Save Game</button>
+   <button class="btn secondary" type="button" id="cancelEdit" hidden>Cancel</button>
   </div>
  </form>
 </section>
 
 <section class="panel" id="games-list">
  <h2>🎮 Manage Games</h2>
- <div class="field" style="margin-bottom:15px">
-  <input id="filterGames" type="search" placeholder="Search games..." oninput="renderGames()">
- </div>
+ <div class="field" style="margin-bottom:15px"><input id="filterGames" type="search" placeholder="Search games..."></div>
  <div class="table-wrap">
-  <table>
-   <thead>
-    <tr>
-     <th>Game</th>
-     <th>Platform</th>
-     <th>Category</th>
-     <th>Price</th>
-     <th>Actions</th>
-    </tr>
-   </thead>
-   <tbody id="gameRows"></tbody>
-  </table>
+  <table><thead><tr><th>Game</th><th>Platform</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody id="gameRows"></tbody></table>
  </div>
  <div id="emptyMessage" class="empty">No games added yet.</div>
 </section>
@@ -243,36 +173,74 @@ main{padding:20px 14px}
 </div>
 
 <script>
-const STORAGE_KEY="mican_admin_demo_games_v2";
-
+const SUPABASE_URL="https://rvdcgrpxsrvbuqgpcwyh.supabase.co";
+const SUPABASE_KEY="sb_publishable_vlkoyoyio0FWqHLx9aYKow_f9SP0YIo";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
 let games=[];
 let editingId=null;
 
-try{
- games=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
- if(!Array.isArray(games))games=[];
-}catch{
- games=[];
+function message(text){$("status").textContent=text;}
+
+async function checkOwner(){
+ const {data:{user},error}=await db.auth.getUser();
+ if(error||!user)return false;
+ const {data,error:adminError}=await db.from("game_store_admins")
+  .select("user_id").eq("user_id",user.id).maybeSingle();
+ if(adminError||!data)return false;
+ $("ownerName").textContent=user.email||"Authorised owner";
+ return true;
 }
 
-const $=id=>document.getElementById(id);
+async function showDashboard(){
+ const allowed=await checkOwner();
+ if(!allowed){
+  await db.auth.signOut();
+  $("adminApp").classList.add("hidden");
+  $("loginScreen").classList.remove("hidden");
+  message("This account is not authorised to manage MICAN GAME STORE.");
+  return;
+ }
+ $("loginScreen").classList.add("hidden");
+ $("adminApp").classList.remove("hidden");
+ message("");
+ await loadGames();
+}
 
-function saveGames(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(games));
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const login=$("loginName").value.trim();
+ const password=$("loginPassword").value;
+ const email=login.toLowerCase()==="micanbig"?"chikwadoanthony32@gmail.com":login;
+ $("loginButton").disabled=true;
+ message("Signing in...");
+ const {error}=await db.auth.signInWithPassword({email,password});
+ $("loginButton").disabled=false;
+ if(error){message("Login failed. Check your username/password.");return;}
+ await showDashboard();
+});
+
+$("logoutButton").addEventListener("click",async()=>{
+ await db.auth.signOut();
+ location.reload();
+});
+
+async function loadGames(){
+ const {data,error}=await db.from("game_store_games")
+  .select("*").order("created_at",{ascending:false});
+ if(error){alert("Could not load games: "+error.message);return;}
+ games=data||[];
+ renderGames();
 }
 
 function updatePlatformFields(){
- const platform=$("gamePlatform").value;
- $("gameFormat").value=platform==="ppsspp"?"ISO":"APK";
-
- const options=$("gameFormat").querySelectorAll("option");
- options.forEach(option=>{
-  option.hidden=platform==="android"?
-   ["ISO","CSO","CHD"].includes(option.value):
-   option.value==="APK";
+ const p=$("gamePlatform").value;
+ const format=$("gameFormat");
+ format.value=p==="ppsspp"?"ISO":"APK";
+ [...format.options].forEach(o=>{
+  o.hidden=p==="android"?["ISO","CSO","CHD"].includes(o.value):o.value==="APK";
  });
 }
-
 $("gamePlatform").addEventListener("change",updatePlatformFields);
 
 $("gameType").addEventListener("change",()=>{
@@ -286,146 +254,144 @@ function resetForm(){
  editingId=null;
  $("gamePrice").disabled=true;
  $("formTitle").textContent="＋ Add a New Game";
- $("saveButton").textContent="Add Game";
+ $("saveButton").textContent="Save Game";
  $("cancelEdit").hidden=true;
  updatePlatformFields();
 }
+$("cancelEdit").addEventListener("click",resetForm);
 
-$("gameForm").addEventListener("submit",event=>{
- event.preventDefault();
+$("gameForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!await checkOwner()){alert("Your owner session has expired. Please sign in again.");return;}
 
- const name=$("gameName").value.trim();
- const category=$("gameCategory").value;
  const platform=$("gamePlatform").value;
  const type=$("gameType").value;
  const price=type==="paid"?Number($("gamePrice").value):0;
  const download=$("gameDownload").value.trim();
-
- if(!name||!category)return alert("Enter the game name and category.");
+ const image=$("gameImage").value.trim();
 
  if(type==="paid"&&(!Number.isFinite(price)||price<=0)){
-  return alert("Enter a valid price for this paid game.");
+  alert("Enter a valid price for this paid game.");return;
  }
-
- if(download&&!/^https:\/\//i.test(download)){
-  return alert("Please use a secure HTTPS download URL.");
+ if(download&&!download.startsWith("https://")){
+  alert("Use a secure HTTPS download URL.");return;
  }
-
+ if(image&&!image.startsWith("https://")){
+  alert("Use a secure HTTPS image URL.");return;
+ }
  if(!$("distributionPermission").checked){
-  return alert("Please confirm that you have permission to distribute this game.");
+  alert("Confirm distribution permission first.");return;
+ }
+ if(platform==="ppsspp"&&!["ISO","CSO","CHD","Other"].includes($("gameFormat").value)){
+  alert("Choose a valid PSP file format.");return;
+ }
+ if(platform==="android"&&$("gameFormat").value!=="APK"&&$("gameFormat").value!=="Other"){
+  alert("Choose APK or Other for Android games.");return;
  }
 
- const game={
-  id:editingId||Date.now().toString(),
-  name,
-  category,
+ const record={
+  name:$("gameName").value.trim(),
+  category:$("gameCategory").value,
   platform,
-  type,
-  price,
+  price_type:type,
+  price_ngn:price,
   developer:$("gameDeveloper").value.trim(),
   icon:$("gameIcon").value.trim()||"🎮",
-  format:$("gameFormat").value,
-  size:$("gameSize").value.trim(),
-  image:$("gameImage").value.trim(),
-  download,
+  file_format:$("gameFormat").value,
+  file_size:$("gameSize").value.trim(),
+  cover_image_url:image||null,
+  download_url:download||null,
   description:$("gameDescription").value.trim(),
-  permissionConfirmed:true
+  permission_confirmed:true,
+  status:$("gameStatus").value
  };
 
+ if(!record.name){alert("Enter the game name.");return;}
+ $("saveButton").disabled=true;
+ let result;
  if(editingId){
-  games=games.map(item=>item.id===editingId?game:item);
+  result=await db.from("game_store_games").update(record).eq("id",editingId);
  }else{
-  games.unshift(game);
+  result=await db.from("game_store_games").insert(record);
  }
-
- saveGames();
+ $("saveButton").disabled=false;
+ if(result.error){alert("Could not save game: "+result.error.message);return;}
+ alert(editingId?"Game updated successfully.":"Game saved successfully.");
  resetForm();
- renderGames();
- alert("Game listing saved in this browser's demo dashboard.");
+ await loadGames();
 });
 
 function editGame(id){
- const game=games.find(item=>item.id===id);
- if(!game)return;
-
+ const g=games.find(x=>x.id===id);
+ if(!g)return;
  editingId=id;
- $("gamePlatform").value=game.platform||"android";
+ $("gamePlatform").value=g.platform;
  updatePlatformFields();
-
- $("gameName").value=game.name;
- $("gameCategory").value=game.category;
- $("gameDeveloper").value=game.developer||"";
- $("gameType").value=game.type;
- $("gamePrice").value=game.price||"";
- $("gamePrice").disabled=game.type!=="paid";
- $("gameIcon").value=game.icon||"";
- $("gameFormat").value=game.format||"APK";
- $("gameSize").value=game.size||"";
- $("gameImage").value=game.image||"";
- $("gameDownload").value=game.download||"";
- $("gameDescription").value=game.description||"";
- $("distributionPermission").checked=!!game.permissionConfirmed;
-
+ $("gameName").value=g.name||"";
+ $("gameCategory").value=g.category||"";
+ $("gameDeveloper").value=g.developer||"";
+ $("gameType").value=g.price_type||"free";
+ $("gamePrice").value=g.price_ngn||"";
+ $("gamePrice").disabled=g.price_type!=="paid";
+ $("gameIcon").value=g.icon||"";
+ $("gameFormat").value=g.file_format||"APK";
+ $("gameSize").value=g.file_size||"";
+ $("gameImage").value=g.cover_image_url||"";
+ $("gameDownload").value=g.download_url||"";
+ $("gameDescription").value=g.description||"";
+ $("gameStatus").value=g.status||"draft";
+ $("distributionPermission").checked=!!g.permission_confirmed;
  $("formTitle").textContent="Edit Game";
  $("saveButton").textContent="Save Changes";
  $("cancelEdit").hidden=false;
  $("add-game").scrollIntoView({behavior:"smooth"});
 }
 
-function deleteGame(id){
- const game=games.find(item=>item.id===id);
- if(!game||!confirm("Delete "+game.name+"?"))return;
-
- games=games.filter(item=>item.id!==id);
- saveGames();
- renderGames();
+async function deleteGame(id){
+ const g=games.find(x=>x.id===id);
+ if(!g||!confirm("Permanently delete "+g.name+"?"))return;
+ const {error}=await db.from("game_store_games").delete().eq("id",id);
+ if(error){alert("Delete failed: "+error.message);return;}
+ await loadGames();
 }
 
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[char]);
+function escapeHTML(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
 function renderGames(){
- const search=$("filterGames").value.toLowerCase();
-
- const filtered=games.filter(game=>
-  game.name.toLowerCase().includes(search)||
-  game.category.toLowerCase().includes(search)||
-  (game.platform||"android").includes(search)
+ const term=$("filterGames").value.toLowerCase();
+ const filtered=games.filter(g=>
+  (g.name||"").toLowerCase().includes(term)||
+  (g.category||"").toLowerCase().includes(term)||
+  (g.platform||"").includes(term)
  );
-
- $("gameRows").innerHTML=filtered.map(game=>`
-  <tr>
-   <td>${escapeHTML(game.icon)} ${escapeHTML(game.name)}</td>
-   <td><span class="pill ${game.platform==="ppsspp"?"psp":""}">${game.platform==="ppsspp"?"PPSSPP":"Android"}</span></td>
-   <td>${escapeHTML(game.category)}</td>
-   <td>${game.type==="free"?"Free":"₦"+Number(game.price).toLocaleString("en-NG")}</td>
-   <td>
-    <div class="actions">
-     <button class="btn edit" onclick="editGame('${game.id}')">Edit</button>
-     <button class="btn delete" onclick="deleteGame('${game.id}')">Delete</button>
-    </div>
-   </td>
-  </tr>
- `).join("");
-
+ $("gameRows").innerHTML=filtered.map(g=>`
+ <tr>
+  <td>${escapeHTML(g.icon||"🎮")} ${escapeHTML(g.name)}</td>
+  <td><span class="pill ${g.platform==="ppsspp"?"psp":""}">${g.platform==="ppsspp"?"PPSSPP":"Android"}</span></td>
+  <td>${escapeHTML(g.category)}</td>
+  <td>${g.price_type==="free"?"Free":"₦"+Number(g.price_ngn).toLocaleString("en-NG")}</td>
+  <td><span class="pill ${g.status==="draft"?"draft":""}">${escapeHTML(g.status)}</span></td>
+  <td><div class="actions">
+   <button class="btn edit" onclick="editGame('${g.id}')">Edit</button>
+   <button class="btn delete" onclick="deleteGame('${g.id}')">Delete</button>
+  </div></td>
+ </tr>`).join("");
  $("emptyMessage").hidden=filtered.length>0;
-
  $("totalGames").textContent=games.length;
- $("androidGames").textContent=games.filter(g=>g.platform!=="ppsspp").length;
+ $("androidGames").textContent=games.filter(g=>g.platform==="android").length;
  $("pspGames").textContent=games.filter(g=>g.platform==="ppsspp").length;
- $("freeGames").textContent=games.filter(g=>g.type==="free").length;
- $("paidGames").textContent=games.filter(g=>g.type==="paid").length;
+ $("freeGames").textContent=games.filter(g=>g.price_type==="free").length;
+ $("paidGames").textContent=games.filter(g=>g.price_type==="paid").length;
 }
+$("filterGames").addEventListener("input",renderGames);
 
 updatePlatformFields();
-renderGames();
+(async()=>{
+ const {data:{session}}=await db.auth.getSession();
+ if(session)await showDashboard();
+})();
 </script>
 </body>
 </html>
