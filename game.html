@@ -145,29 +145,46 @@ footer{text-align:center;color:#777;margin-top:45px;font-size:12px}
 
 <footer>© 2026 MICAN GAME STORE. All rights reserved.</footer>
 
-<script>
-const demoGames = {
- football:{
-  name:"Dream Football League",
-  developer:"MICAN Game Store Demo",
-  icon:"⚽",
-  category:"Sports",
-  rating:"⭐ 4.8",
-  size:"450 MB",
-  price:0,
-  description:"Enjoy this demonstration football game listing. Real game information, screenshots and verified download files will be supplied by the store administrator."
- },
- racing:{
-  name:"Ultimate Racing",
-  developer:"MICAN Game Store Demo",
-  icon:"🏎️",
-  category:"Racing",
-  rating:"⭐ 4.6",
-  size:"320 MB",
-  price:0,
-  description:"Explore an exciting racing game listing. This is sample content for the MICAN GAME STORE details page."
- }
+const params = new URLSearchParams(location.search);
+
+const game = {
+ name: params.get("name") || "Dream Football League",
+ category: params.get("category") || "Sports",
+ icon: params.get("emoji") || "⚽",
+ price: params.get("price") || "Free",
+ type: params.get("type") || "free",
+ developer: "MICAN GAME STORE",
+ rating: "⭐ New",
+ size: "Not specified",
+ description: "Discover "+(params.get("name") || "this game")+" on MICAN GAME STORE. Game information and verified download files will be provided by the store administrator."
 };
+
+document.getElementById("gameName").textContent=game.name;
+document.getElementById("developer").textContent=game.developer;
+document.getElementById("cover").textContent=game.icon;
+document.getElementById("rating").textContent=game.rating;
+document.getElementById("category").textContent=game.category;
+document.getElementById("size").textContent=game.size;
+document.getElementById("price").textContent=game.price;
+document.getElementById("description").textContent=game.description;
+document.getElementById("infoCategory").textContent=game.category;
+document.getElementById("infoSize").textContent=game.size;
+document.getElementById("infoPrice").textContent=game.price;
+
+document.getElementById("downloadBtn").addEventListener("click",()=>{
+ alert("This game does not have a verified download file yet. Please check back later.");
+});
+
+function shareGame(){
+ if(navigator.share){
+  navigator.share({title:game.name,url:location.href});
+ }else{
+  navigator.clipboard.writeText(location.href)
+   .then(()=>alert("Game link copied!"))
+   .catch(()=>alert("Copy this page link from your browser."));
+ }
+}
+
 
 const params = new URLSearchParams(location.search);
 const slug = params.get("id") || "football";
