@@ -167,10 +167,22 @@ button.classList.add("active");
 renderGames();
 }
 
+
 function showGame(id){
-const g=games.find(x=>x.id===id);
-alert(g.name+"\nCategory: "+g.category+"\nPrice: "+g.price+"\n\nGame details and secure downloads will be connected in the next development stage.");
+ const g=games.find(x=>x.id===id);
+ if(!g)return;
+
+ const params=new URLSearchParams({
+  name:g.name,
+  category:g.category,
+  emoji:g.emoji,
+  price:g.price,
+  type:g.type
+ });
+
+ location.href="game.html?"+params.toString();
 }
+
 renderGames();
 </script>
 <script>
