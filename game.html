@@ -3,47 +3,36 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#100b24">
 <title>Game Details | MICAN GAME STORE</title>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#100b24;color:#fff;font-family:Arial,sans-serif;padding-bottom:40px}
 header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;background:#17102f;border-bottom:1px solid #30234e}
-.logo{font-size:21px;font-weight:900;color:#b99aff}
-.logo span{color:#fff}
+.logo{font-size:21px;font-weight:900;color:#b99aff}.logo span{color:#fff}
 .back{color:#fff;text-decoration:none;background:#30234e;padding:10px 15px;border-radius:10px;font-size:13px}
 .container{max-width:1050px;margin:auto;padding:25px 5%}
 .hero{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
-.cover{width:100%;aspect-ratio:1;border-radius:25px;background:linear-gradient(135deg,#7139d9,#17102f);display:flex;align-items:center;justify-content:center;font-size:100px;box-shadow:0 15px 40px #0006}
-h1{font-size:32px;margin-bottom:10px}
-.muted{color:#aaa}
+.cover{width:100%;aspect-ratio:1;border-radius:25px;background:linear-gradient(135deg,#7139d9,#17102f);display:flex;align-items:center;justify-content:center;font-size:100px;box-shadow:0 15px 40px #0006;background-size:cover;background-position:center}
+h1{font-size:32px;margin-bottom:10px}.muted{color:#aaa}
 .meta{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0;color:#c9b6ff;font-size:14px}
 .platform-tag{display:inline-block;background:#30234e;color:#d9c5ff;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:12px}
 .price{font-size:22px;font-weight:bold;margin:15px 0}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
 .btn{border:0;border-radius:12px;padding:14px 22px;font-weight:bold;cursor:pointer;font-size:15px}
-.primary{background:#9b65ff;color:white}
-.secondary{background:#30234e;color:white}
-section{margin-top:35px}
-h2{font-size:21px;margin-bottom:15px}
-.description{color:#c8c1d8;line-height:1.8}
-.screenshots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.shot{min-height:150px;border-radius:15px;background:linear-gradient(145deg,#38205f,#17102f);display:flex;align-items:center;justify-content:center;font-size:35px;color:#c9b6ff}
+.primary{background:#9b65ff;color:white}.secondary{background:#30234e;color:white}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+section{margin-top:35px}h2{font-size:21px;margin-bottom:15px}
+.description{color:#c8c1d8;line-height:1.8;white-space:pre-wrap}
 .info{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .info div{background:#1c1533;padding:16px;border-radius:12px;color:#c9b6ff;line-height:1.7}
 .notice{background:#211b3b;border:1px solid #514078;border-radius:12px;padding:15px;color:#d8cafa;font-size:13px;line-height:1.7;margin-top:20px}
 footer{text-align:center;color:#777;margin-top:45px;font-size:12px}
-@media(max-width:650px){
-.hero{grid-template-columns:1fr}
-.cover{max-width:230px;margin:auto}
-h1{font-size:26px}
-.screenshots{grid-template-columns:1fr 1fr}
-}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.cover{max-width:230px;margin:auto}h1{font-size:26px}.info{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 <header>
  <div class="logo">MICAN <span>GAME STORE</span></div>
@@ -51,117 +40,164 @@ h1{font-size:26px}
 </header>
 
 <main class="container">
- <div class="hero">
-  <div class="cover" id="cover">🎮</div>
-  <div>
-   <p class="muted">GAME DETAILS</p>
-   <h1 id="gameName">Game Name</h1>
-   <p class="muted" id="developer">MICAN GAME STORE</p>
-   <div class="platform-tag" id="platformTag">ANDROID GAME</div>
-   <div class="meta">
-    <span id="rating">⭐ New</span>
-    <span id="category">Category</span>
-    <span id="size">Size not specified</span>
+ <div id="loading" class="notice">Loading game details...</div>
+
+ <div id="gameContent" hidden>
+  <div class="hero">
+   <div class="cover" id="cover">🎮</div>
+   <div>
+    <p class="muted">GAME DETAILS</p>
+    <h1 id="gameName">Game Name</h1>
+    <p class="muted" id="developer">MICAN GAME STORE</p>
+    <div class="platform-tag" id="platformTag">GAME</div>
+    <div class="meta">
+     <span>⭐ MICAN GAME STORE</span>
+     <span id="category">Category</span>
+     <span id="size">Size not specified</span>
+    </div>
+    <div class="price" id="price">FREE</div>
+    <div class="actions">
+     <button class="btn primary" id="downloadBtn">Download Game</button>
+     <button class="btn secondary" id="shareBtn">Share Game</button>
+    </div>
    </div>
-   <div class="price" id="price">FREE</div>
-   <div class="actions">
-    <button class="btn primary" id="downloadBtn">Download Game</button>
-    <button class="btn secondary" onclick="shareGame()">Share Game</button>
+  </div>
+
+  <section>
+   <h2>About this game</h2>
+   <p class="description" id="description"></p>
+  </section>
+
+  <section>
+   <h2>Game information</h2>
+   <div class="info">
+    <div>Category<br><strong id="infoCategory">-</strong></div>
+    <div>File size<br><strong id="infoSize">Not specified</strong></div>
+    <div>Price<br><strong id="infoPrice">Free</strong></div>
+    <div>Platform<br><strong id="infoPlatform">Android</strong></div>
+    <div>File format<br><strong id="infoFormat">APK</strong></div>
+    <div>Compatibility<br><strong id="infoCompatibility">Android devices</strong></div>
+    <div>Developer / Publisher<br><strong id="infoDeveloper">Not specified</strong></div>
    </div>
+  </section>
+
+  <div class="notice" id="downloadNotice">
+   Download information will appear here.
   </div>
  </div>
 
- <section>
-  <h2>About this game</h2>
-  <p class="description" id="description"></p>
- </section>
-
- <section>
-  <h2>Game screenshots</h2>
-  <div class="screenshots">
-   <div class="shot">🎮</div>
-   <div class="shot">🏆</div>
-   <div class="shot">⭐</div>
-  </div>
- </section>
-
- <section>
-  <h2>Game information</h2>
-  <div class="info">
-   <div>Category<br><strong id="infoCategory">-</strong></div>
-   <div>File size<br><strong id="infoSize">Not specified</strong></div>
-   <div>Price<br><strong id="infoPrice">Free</strong></div>
-   <div>Platform<br><strong id="infoPlatform">Android</strong></div>
-   <div>File format<br><strong id="infoFormat">APK</strong></div>
-   <div>Compatibility<br><strong id="infoCompatibility">Android devices</strong></div>
-  </div>
- </section>
-
- <div class="notice" id="downloadNotice">
-  Download files will become available after the store administrator uploads and verifies them.
+ <div id="errorMessage" class="notice" hidden>
+  This game could not be found. It may have been removed or unpublished.
  </div>
-
- <section>
-  <h2>Similar games</h2>
-  <p class="muted">More games will appear here when the store database is connected.</p>
- </section>
 </main>
 
 <footer>© 2026 MICAN GAME STORE. All rights reserved.</footer>
 
 <script>
-const params=new URLSearchParams(location.search);
+const SUPABASE_URL="https://rvdcgrpxsrvbuqgpcwyh.supabase.co";
+const SUPABASE_KEY="sb_publishable_vlkoyoyio0FWqHLx9aYKow_f9SP0YIo";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const game={
- name:params.get("name")||"Game Details",
- category:params.get("category")||"Games",
- emoji:params.get("emoji")||"🎮",
- price:params.get("price")||"Free",
- type:params.get("type")||"free",
- platform:params.get("platform")==="ppsspp"?"ppsspp":"android"
-};
+let currentGame=null;
+const $=id=>document.getElementById(id);
 
-const isPSP=game.platform==="ppsspp";
+function money(g){
+ return g.price_type==="paid"
+  ?"₦"+Number(g.price_ngn||0).toLocaleString("en-NG")
+  :"Free";
+}
 
-document.title=game.name+" | MICAN GAME STORE";
+function showError(){
+ $("loading").hidden=true;
+ $("gameContent").hidden=true;
+ $("errorMessage").hidden=false;
+}
 
-document.getElementById("gameName").textContent=game.name;
-document.getElementById("cover").textContent=game.emoji;
-document.getElementById("category").textContent=game.category;
-document.getElementById("price").textContent=game.price;
-document.getElementById("infoCategory").textContent=game.category;
-document.getElementById("infoPrice").textContent=game.price;
-document.getElementById("platformTag").textContent=isPSP?"PSP / PPSSPP GAME":"ANDROID GAME";
-document.getElementById("infoPlatform").textContent=isPSP?"PSP via PPSSPP emulator":"Android";
-document.getElementById("infoFormat").textContent=isPSP?"ISO / CSO / CHD":"APK";
-document.getElementById("infoCompatibility").textContent=isPSP?"PPSSPP-compatible devices":"Compatible Android devices";
+async function loadGame(){
+ const id=new URLSearchParams(location.search).get("id");
+ if(!id){showError();return;}
 
-document.getElementById("description").textContent=isPSP
- ? "Discover "+game.name+", a PSP game listing on MICAN GAME STORE. This title is intended for use with the PPSSPP emulator. Download availability depends on an authorised game file being published."
- : "Discover "+game.name+" on MICAN GAME STORE. Explore its features and download availability. Verified Android game files will be provided by the store administrator.";
+ const {data,error}=await db.from("game_store_games")
+  .select("id,name,category,platform,price_type,price_ngn,developer,icon,file_format,file_size,cover_image_url,download_url,description,permission_confirmed,status")
+  .eq("id",id).eq("status","published").maybeSingle();
 
-document.getElementById("size").textContent="Size not specified";
-document.getElementById("infoSize").textContent="Not specified";
+ if(error||!data){console.error(error);showError();return;}
 
-document.getElementById("downloadBtn").addEventListener("click",()=>{
- alert("This game does not have a verified download file yet. Please check back later.");
-});
+ currentGame=data;
+ const psp=data.platform==="ppsspp";
+ const price=money(data);
 
-function shareGame(){
+ document.title=data.name+" | MICAN GAME STORE";
+ $("gameName").textContent=data.name;
+ $("cover").textContent=data.icon||"🎮";
+
+ if(data.cover_image_url&&data.cover_image_url.startsWith("https://")){
+  $("cover").style.backgroundImage=`url("${data.cover_image_url}")`;
+  $("cover").textContent="";
+ }
+
+ $("developer").textContent=data.developer||"MICAN GAME STORE";
+ $("platformTag").textContent=psp?"PSP / PPSSPP GAME":"ANDROID GAME";
+ $("category").textContent=data.category||"Games";
+ $("size").textContent=data.file_size||"Size not specified";
+ $("price").textContent=price;
+ $("description").textContent=data.description||"Discover this game on MICAN GAME STORE.";
+ $("infoCategory").textContent=data.category||"-";
+ $("infoSize").textContent=data.file_size||"Not specified";
+ $("infoPrice").textContent=price;
+ $("infoPlatform").textContent=psp?"PSP via PPSSPP emulator":"Android";
+ $("infoFormat").textContent=data.file_format||"Not specified";
+ $("infoCompatibility").textContent=psp?"PPSSPP-compatible devices":"Compatible Android devices";
+ $("infoDeveloper").textContent=data.developer||"Not specified";
+
+ const download=$("downloadBtn");
+ const notice=$("downloadNotice");
+
+ if(data.price_type==="paid"){
+  download.disabled=true;
+  download.textContent="Payment Not Available Yet";
+  notice.textContent="This is a paid listing. Online payment and secure purchase verification have not been activated yet. Downloads are unavailable until the payment system is implemented.";
+ }else if(!data.download_url||!data.download_url.startsWith("https://")||!data.permission_confirmed){
+  download.disabled=true;
+  download.textContent="Download Unavailable";
+  notice.textContent="The administrator has not yet provided a verified authorised download file for this game.";
+ }else{
+  download.disabled=false;
+  download.textContent=psp?"Download PSP Game":"Download Android Game";
+  notice.textContent="This is a free listing. Only download files provided by MICAN GAME STORE. Check that your device supports the file format before opening it.";
+  download.addEventListener("click",()=>{
+   if(!currentGame||currentGame.price_type!=="free")return;
+   const url=new URL(currentGame.download_url);
+   if(url.protocol!=="https:")return;
+   window.open(url.href,"_blank","noopener,noreferrer");
+  });
+ }
+
+ $("shareBtn").addEventListener("click",shareGame);
+ $("loading").hidden=true;
+ $("gameContent").hidden=false;
+}
+
+async function shareGame(){
+ if(!currentGame)return;
+ const shareData={
+  title:currentGame.name+" | MICAN GAME STORE",
+  text:"Check out "+currentGame.name+" on MICAN GAME STORE.",
+  url:location.href
+ };
  if(navigator.share){
-  navigator.share({
-   title:game.name+" | MICAN GAME STORE",
-   url:location.href
-  }).catch(()=>{});
+  try{await navigator.share(shareData);}catch(e){}
  }else if(navigator.clipboard){
-  navigator.clipboard.writeText(location.href)
-   .then(()=>alert("Game link copied!"))
-   .catch(()=>alert("Copy this page link from your browser."));
+  try{
+   await navigator.clipboard.writeText(location.href);
+   alert("Game link copied!");
+  }catch(e){alert("Copy this page link from your browser.");}
  }else{
   alert("Copy this page link from your browser.");
  }
 }
-</script>
 
+loadGame();
+</script>
 </body>
 </html>
