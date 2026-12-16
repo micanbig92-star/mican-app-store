@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>MICAN GAME STORE | Admin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080d1c;color:#f5f7ff}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d1528;border-right:1px solid #25314b;padding:25px 17px;flex-shrink:0}
+.logo{font-size:19px;font-weight:900;margin-bottom:38px}
+.logo span{color:#5590ff}
+.menu a{display:block;text-decoration:none;color:#aab7d0;padding:14px;border-radius:9px;margin-bottom:7px;font-size:14px}
+.menu a.active,.menu a:hover{background:#1b315a;color:white}
+.owner{border-top:1px solid #283550;margin-top:35px;padding-top:20px;color:#9ba8c3;font-size:12px;line-height:2}
+main{flex:1;padding:30px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
+.top h1{font-size:25px}
+.top p{font-size:13px;color:#9ba8c3;margin-top:7px}
+.preview{background:#1b315a;color:#cfe0ff;padding:11px 15px;border-radius:9px;text-decoration:none;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:30px}
+.stat{background:#111a30;border:1px solid #25314b;border-radius:13px;padding:20px}
+.stat p{font-size:12px;color:#9ba8c3}
+.stat h2{font-size:27px;margin-top:12px}
+.panel{background:#111a30;border:1px solid #25314b;border-radius:15px;padding:22px;margin-bottom:25px}
+.panel h2{font-size:18px;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{display:block;color:#aebbd3;font-size:12px;margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;background:#0a1224;border:1px solid #30405e;color:white;padding:13px;border-radius:8px;outline:none}
+.field textarea{resize:vertical;min-height:85px}
+.full{grid-column:1/-1}
+.btn{border:0;border-radius:8px;padding:12px 17px;background:#3478f6;color:white;font-weight:bold;cursor:pointer}
+.btn:hover{background:#5590ff}
+.btn.secondary{background:#273754}
+.btn.delete{background:#783044;padding:8px 11px}
+.btn.edit{background:#2459a8;padding:8px 11px}
+.form-actions{display:flex;gap:10px;margin-top:18px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #25314b;font-size:13px}
+th{color:#93a4c3;font-weight:normal}
+td{color:#e1e8f6}
+.pill{padding:5px 9px;border-radius:20px;font-size:11px;background:#193e36;color:#7ce0b3}
+.pill.paid{background:#3d2d60;color:#c7a9ff}
+.actions{display:flex;gap:7px}
+.notice{color:#f4ca83;background:#382e1a;border:1px solid #62502a;padding:13px;border-radius:9px;font-size:12px;line-height:1.6;margin-bottom:20px}
+.empty{text-align:center;color:#8796b1;padding:25px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+.layout{display:block}
+.sidebar{width:100%;padding:15px}
+.logo{margin-bottom:13px}
+.menu{display:flex;overflow-x:auto;gap:5px}
+.menu a{white-space:nowrap;margin:0;padding:10px}
+.owner{display:none}
+main{padding:20px 14px}
+.top h1{font-size:21px}
+.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.stats{gap:9px}
+.stat{padding:14px}
+.stat h2{font-size:22px}
+.panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="logo">MICAN <span>ADMIN</span></div>
+  <nav class="menu">
+    <a href="#dashboard" class="active">▦ Dashboard</a>
+    <a href="#add-game">＋ Add Game</a>
+    <a href="#games-list">🎮 Manage Games</a>
+    <a href="index.html">↗ Visit Store</a>
+  </nav>
+  <div class="owner">
+    MICAN GAME STORE<br>
+    Store Management Panel<br>
+    Dashboard prototype
+  </div>
+</aside>
+
+<main>
+<section id="dashboard">
+  <div class="top">
+    <div>
+      <h1>Store Dashboard</h1>
+      <p>Manage your gaming marketplace.</p>
+    </div>
+    <a href="index.html" class="preview">View Store ↗</a>
+  </div>
+
+  <div class="notice">
+    DEMO MODE: This dashboard currently saves game information in this browser only. It is not protected by owner authentication and is not connected to the public store yet. Do not use it for real customer or payment data.
+  </div>
+
+  <div class="stats">
+    <div class="stat"><p>Total Games</p><h2 id="totalGames">0</h2></div>
+    <div class="stat"><p>Free Games</p><h2 id="freeGames">0</h2></div>
+    <div class="stat"><p>Paid Games</p><h2 id="paidGames">0</h2></div>
+    <div class="stat"><p>Categories</p><h2 id="categories">0</h2></div>
+  </div>
+</section>
+
+<section class="panel" id="add-game">
+  <h2 id="formTitle">＋ Add a New Game</h2>
+  <form id="gameForm">
+    <div class="form-grid">
+      <div class="field">
+        <label>Game Name</label>
+        <input id="gameName" type="text" placeholder="Enter game name" required>
+      </div>
+
+      <div class="field">
+        <label>Game Category</label>
+        <select id="gameCategory" required>
+          <option value="">Select category</option>
+          <option>Action</option>
+          <option>Racing</option>
+          <option>Sports</option>
+          <option>Adventure</option>
+          <option>Strategy</option>
+          <option>Puzzle</option>
+          <option>Simulation</option>
+          <option>Educational</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Game Price Type</label>
+        <select id="gameType" required>
+          <option value="free">Free</option>
+          <option value="paid">Paid</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Price (₦)</label>
+        <input id="gamePrice" type="number" min="0" placeholder="e.g. 2500">
+      </div>
+
+      <div class="field">
+        <label>Game Icon (Emoji)</label>
+        <input id="gameIcon" type="text" maxlength="8" placeholder="🎮">
+      </div>
+
+      <div class="field">
+        <label>Cover Image URL (optional)</label>
+        <input id="gameImage" type="url" placeholder="https://example.com/image.jpg">
+      </div>
+
+      <div class="field full">
+        <label>Game Description</label>
+        <textarea id="gameDescription" placeholder="Describe the game..."></textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" type="submit" id="saveButton">Add Game</button>
+      <button class="btn secondary" type="button" id="cancelEdit" hidden onclick="resetForm()">Cancel</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel" id="games-list">
+  <h2>🎮 Manage Games</h2>
+  <div class="field" style="margin-bottom:15px">
+    <input id="filterGames" type="search" placeholder="Search your games..." oninput="renderGames()">
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Game</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Type</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="gameRows"></tbody>
+    </table>
+  </div>
+  <div id="emptyMessage" class="empty">No games added yet.</div>
+</section>
+
+</main>
+</div>
+
+<script>
+const STORAGE_KEY = "mican_admin_demo_games_v1";
+
+let games = [];
+let editingId = null;
+
+try {
+  games = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  if (!Array.isArray(games)) games = [];
+} catch {
+  games = [];
+}
+
+const $ = id => document.getElementById(id);
+
+function saveGames(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(games));
+}
+
+function resetForm(){
+  $("gameForm").reset();
+  editingId = null;
+  $("formTitle").textContent = "＋ Add a New Game";
+  $("saveButton").textContent = "Add Game";
+  $("cancelEdit").hidden = true;
+}
+
+$("gameType").addEventListener("change", () => {
+  $("gamePrice").disabled = $("gameType").value === "free";
+  if ($("gameType").value === "free") $("gamePrice").value = "";
+});
+
+$("gameForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const name = $("gameName").value.trim();
+  const category = $("gameCategory").value;
+  const type = $("gameType").value;
+  const price = type === "paid" ? Number($("gamePrice").value) : 0;
+
+  if (!name || !category) return alert("Enter the game name and category.");
+  if (type === "paid" && (!Number.isFinite(price) || price <= 0)) {
+    return alert("Enter a valid price for this paid game.");
+  }
+
+  const game = {
+    id: editingId || Date.now().toString(),
+    name,
+    category,
+    type,
+    price,
+    icon: $("gameIcon").value.trim() || "🎮",
+    image: $("gameImage").value.trim(),
+    description: $("gameDescription").value.trim()
+  };
+
+  if (editingId) {
+    games = games.map(item => item.id === editingId ? game : item);
+  } else {
+    games.unshift(game);
+  }
+
+  saveGames();
+  resetForm();
+  renderGames();
+  alert("Game saved in this browser's demo dashboard.");
+});
+
+function editGame(id){
+  const game = games.find(item => item.id === id);
+  if (!game) return;
+
+  editingId = id;
+  $("gameName").value = game.name;
+  $("gameCategory").value = game.category;
+  $("gameType").value = game.type;
+  $("gamePrice").value = game.price || "";
+  $("gamePrice").disabled = game.type === "free";
+  $("gameIcon").value = game.icon || "";
+  $("gameImage").value = game.image || "";
+  $("gameDescription").value = game.description || "";
+
+  $("formTitle").textContent = "Edit Game";
+  $("saveButton").textContent = "Save Changes";
+  $("cancelEdit").hidden = false;
+  $("add-game").scrollIntoView({behavior:"smooth"});
+}
+
+function deleteGame(id){
+  const game = games.find(item => item.id === id);
+  if (!game || !confirm("Delete " + game.name + "?")) return;
+
+  games = games.filter(item => item.id !== id);
+  saveGames();
+  renderGames();
+}
+
+function renderGames(){
+  const search = $("filterGames").value.toLowerCase();
+  const filtered = games.filter(game =>
+    game.name.toLowerCase().includes(search) ||
+    game.category.toLowerCase().includes(search)
+  );
+
+  $("gameRows").innerHTML = filtered.map(game => `
+    <tr>
+      <td>${escapeHTML(game.icon)} ${escapeHTML(game.name)}</td>
+      <td>${escapeHTML(game.category)}</td>
+      <td>${game.type === "free" ? "Free" : "₦" + Number(game.price).toLocaleString("en-NG")}</td>
+      <td><span class="pill ${game.type === "paid" ? "paid" : ""}">${game.type}</span></td>
+      <td>
+        <div class="actions">
+          <button class="btn edit" onclick="editGame('${game.id}')">Edit</button>
+          <button class="btn delete" onclick="deleteGame('${game.id}')">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+
+  $("emptyMessage").hidden = filtered.length > 0;
+  $("totalGames").textContent = games.length;
+  $("freeGames").textContent = games.filter(g => g.type === "free").length;
+  $("paidGames").textContent = games.filter(g => g.type === "paid").length;
+  $("categories").textContent = new Set(games.map(g => g.category)).size;
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+renderGames();
+</script>
+</body>
+</html>
