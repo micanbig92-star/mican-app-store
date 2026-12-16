@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b24">
+<title>Game Details | MICAN GAME STORE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#100b24;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ padding-bottom:40px;
+}
+header{
+ padding:18px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#17102f;
+ border-bottom:1px solid #30234e;
+}
+.logo{font-size:21px;font-weight:900;color:#b99aff}
+.logo span{color:#fff}
+.back{
+ color:#fff;text-decoration:none;
+ background:#30234e;padding:10px 15px;
+ border-radius:10px;font-size:13px
+}
+.container{max-width:1050px;margin:auto;padding:25px 5%}
+.hero{
+ display:grid;grid-template-columns:260px 1fr;
+ gap:28px;align-items:center;
+}
+.cover{
+ width:100%;aspect-ratio:1;
+ border-radius:25px;
+ background:linear-gradient(135deg,#7139d9,#17102f);
+ display:flex;align-items:center;
+ justify-content:center;font-size:100px;
+ box-shadow:0 15px 40px #0006;
+}
+h1{font-size:32px;margin-bottom:10px}
+.muted{color:#aaa}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0;color:#c9b6ff;font-size:14px}
+.price{font-size:22px;font-weight:bold;margin:15px 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+ border:0;border-radius:12px;padding:14px 22px;
+ font-weight:bold;cursor:pointer;font-size:15px;
+}
+.primary{background:#9b65ff;color:white}
+.secondary{background:#30234e;color:white}
+section{margin-top:35px}
+h2{font-size:21px;margin-bottom:15px}
+.description{color:#c8c1d8;line-height:1.8}
+.screenshots{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px
+}
+.shot{
+ min-height:150px;border-radius:15px;
+ background:linear-gradient(145deg,#38205f,#17102f);
+ display:flex;align-items:center;justify-content:center;
+ font-size:35px;color:#c9b6ff;
+}
+.info{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px
+}
+.info div{
+ background:#1c1533;padding:16px;border-radius:12px;
+ color:#c9b6ff
+}
+footer{text-align:center;color:#777;margin-top:45px;font-size:12px}
+@media(max-width:650px){
+ .hero{grid-template-columns:1fr}
+ .cover{max-width:230px;margin:auto}
+ h1{font-size:26px}
+ .screenshots{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">MICAN <span>GAME STORE</span></div>
+ <a class="back" href="index.html">← Back to Store</a>
+</header>
+
+<main class="container">
+ <div class="hero">
+  <div class="cover" id="cover">🎮</div>
+  <div>
+   <p class="muted">GAME DETAILS</p>
+   <h1 id="gameName">Dream Football League</h1>
+   <p class="muted" id="developer">MICAN Game Store Demo</p>
+   <div class="meta">
+    <span id="rating">⭐ 4.8</span>
+    <span id="category">Sports</span>
+    <span id="size">450 MB</span>
+   </div>
+   <div class="price" id="price">FREE</div>
+   <div class="actions">
+    <button class="btn primary" id="downloadBtn">Download Game</button>
+    <button class="btn secondary" onclick="shareGame()">Share Game</button>
+   </div>
+  </div>
+ </div>
+
+ <section>
+  <h2>About this game</h2>
+  <p class="description" id="description">
+   Discover exciting football action in this demonstration game listing.
+   This page will display the real description when connected to the game database.
+  </p>
+ </section>
+
+ <section>
+  <h2>Game screenshots</h2>
+  <div class="screenshots" id="screenshots">
+   <div class="shot">🎮</div>
+   <div class="shot">🏆</div>
+   <div class="shot">⚽</div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Game information</h2>
+  <div class="info">
+   <div>Category<br><strong id="infoCategory">Sports</strong></div>
+   <div>File size<br><strong id="infoSize">450 MB</strong></div>
+   <div>Price<br><strong id="infoPrice">Free</strong></div>
+   <div>Platform<br><strong>Android</strong></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Similar games</h2>
+  <p class="muted">More games will appear here when the store database is connected.</p>
+ </section>
+</main>
+
+<footer>© 2026 MICAN GAME STORE. All rights reserved.</footer>
+
+<script>
+const demoGames = {
+ football:{
+  name:"Dream Football League",
+  developer:"MICAN Game Store Demo",
+  icon:"⚽",
+  category:"Sports",
+  rating:"⭐ 4.8",
+  size:"450 MB",
+  price:0,
+  description:"Enjoy this demonstration football game listing. Real game information, screenshots and verified download files will be supplied by the store administrator."
+ },
+ racing:{
+  name:"Ultimate Racing",
+  developer:"MICAN Game Store Demo",
+  icon:"🏎️",
+  category:"Racing",
+  rating:"⭐ 4.6",
+  size:"320 MB",
+  price:0,
+  description:"Explore an exciting racing game listing. This is sample content for the MICAN GAME STORE details page."
+ }
+};
+
+const params = new URLSearchParams(location.search);
+const slug = params.get("id") || "football";
+const game = demoGames[slug] || demoGames.football;
+
+document.getElementById("gameName").textContent=game.name;
+document.getElementById("developer").textContent=game.developer;
+document.getElementById("cover").textContent=game.icon;
+document.getElementById("rating").textContent=game.rating;
+document.getElementById("category").textContent=game.category;
+document.getElementById("size").textContent=game.size;
+document.getElementById("price").textContent=game.price===0?"FREE":"₦"+game.price;
+document.getElementById("description").textContent=game.description;
+document.getElementById("infoCategory").textContent=game.category;
+document.getElementById("infoSize").textContent=game.size;
+document.getElementById("infoPrice").textContent=game.price===0?"Free":"₦"+game.price;
+
+document.getElementById("downloadBtn").addEventListener("click",()=>{
+ alert("This is a demo listing. The real Android game download will become available after the game file is uploaded and verified by the store administrator.");
+});
+
+function shareGame(){
+ if(navigator.share){
+  navigator.share({title:game.name,url:location.href});
+ }else{
+  navigator.clipboard.writeText(location.href)
+   .then(()=>alert("Game link copied!"))
+   .catch(()=>alert("Copy this page link from your browser."));
+ }
+}
+</script>
+</body>
+</html>
